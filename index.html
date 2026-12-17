@@ -228,15 +228,10 @@
     </div>
 
     <script>
-        // =========================================================================
-        // 1. HSK 3.0 3급(1,000단어) 기준 상수 및 기본 스타터 어휘 데이터
-        //    stage: 'l12' (1~2급 누적 500단어 기초) | 'l3' (3급 신규 500단어) | 'custom' (사용자 추가)
-        // =========================================================================
         const HSK3_CUMULATIVE_TARGET = 1000;
         const STAGE_12_TARGET = 500;
         const STAGE_3_TARGET = 500;
 
-        // 일일 신규 단어 목표 옵션 (10주 / 8주 / 6주 / 4주 플랜 대응)
         const DAILY_PLAN_PRESETS = [
             { wordsPerDay: 15, weeksLabel: '10주(70일)' },
             { wordsPerDay: 18, weeksLabel: '8주(56일)' },
@@ -254,64 +249,18 @@
         ];
 
         const DEFAULT_HSK3_1000_WORDS = [
-            // --- [1~2급 누적 (500단어) 기초 스타터 어휘] ---
             { id: 1, stage: "l12", hanzi: "喜欢", pinyin: "xǐhuan", meaning: "좋아하다", pos: "동사", example_zh: "我非常喜欢喝中国茶。", example_py: "Wǒ fēicháng xǐhuan hē Zhōngguó chá.", example_ko: "나는 중국차를 마시는 것을 매우 좋아한다." },
             { id: 2, stage: "l12", hanzi: "认识", pinyin: "rènshi", meaning: "알다, 알게 되다", pos: "동사", example_zh: "很高兴在首尔认识你。", example_py: "Hěn gāoxìng zài Shǒu'ěr rènshi nǐ.", example_ko: "서울에서 너를 알게 되어 반가워." },
             { id: 3, stage: "l12", hanzi: "准备", pinyin: "zhǔnbèi", meaning: "준비하다, 준비", pos: "동사/명사", example_zh: "明天的考试你准备好了吗？", example_py: "Míngtiān de kǎoshì nǐ zhǔnbèi hǎo le ma?", example_ko: "내일 시험 준비는 다 했니?" },
             { id: 4, stage: "l12", hanzi: "希望", pinyin: "xīwàng", meaning: "바라다, 희망하다", pos: "동사/명사", example_zh: "我希望今年能去北京旅游。", example_py: "Wǒ xīwàng jīnnián néng qù Běijīng lǚyóu.", example_ko: "나는 올해 베이징에 여행 갈 수 있기를 바란다." },
             { id: 5, stage: "l12", hanzi: "问题", pinyin: "wèntí", meaning: "문제, 질문", pos: "명사", example_zh: "这个问题不太难，我们可以一起解决。", example_py: "Zhège wèntí bú tài nán, wǒmen kěyǐ yìqǐ jiějué.", example_ko: "이 문제는 그리 어렵지 않아서 함께 해결할 수 있다." },
-            { id: 6, stage: "l12", hanzi: "时间", pinyin: "shíjiān", meaning: "시간", pos: "명사", example_zh: "现在没有时间了，我们快走吧。", example_py: "Xiànzài méiyǒu shíjiān le, wǒmen kuài zǒu ba.", example_ko: "지금 시간이 없으니 빨리 가자." },
-            { id: 7, stage: "l12", hanzi: "运动", pinyin: "yùndòng", meaning: "운동하다, 운동", pos: "동사/명사", example_zh: "他每天下午都在公园运动。", example_py: "Tā měitiān xiàwǔ dōu zài gōngyuán yùndòng.", example_ko: "그는 매일 오후 공원에서 운동한다." },
-            { id: 8, stage: "l12", hanzi: "旅游", pinyin: "lǚyóu", meaning: "여행하다, 여행", pos: "동사/명사", example_zh: "周末我们打算去海边旅游。", example_py: "Zhōumò wǒmen dǎsuan qù hǎibiān lǚyóu.", example_ko: "주말에 우리는 바닷가로 여행 갈 생각이다." },
-            { id: 9, stage: "l12", hanzi: "帮助", pinyin: "bāngzhù", meaning: "돕다, 도움", pos: "동사/명사", example_zh: "谢谢你对我的热心帮助。", example_py: "Xièxie nǐ duì wǒ de rèxīn bāngzhù.", example_ko: "나에 대한 따뜻한 도움 고마워." },
-            { id: 10, stage: "l12", hanzi: "意思", pinyin: "yìsi", meaning: "뜻, 의미, 재미", pos: "명사", example_zh: "这句话是什么意思？", example_py: "Zhè jù huà shì shénme yìsi?", example_ko: "이 문장은 무슨 뜻인가요?" },
-            { id: 11, stage: "l12", hanzi: "手机", pinyin: "shǒujī", meaning: "휴대폰", pos: "명사", example_zh: "我的手机没电了，想借用一下。", example_py: "Wǒ de shǒujī méi diàn le, xiǎng jièyòng yíxià.", example_ko: "내 휴대폰이 방전돼서 잠시 빌리고 싶어요." },
-            { id: 12, stage: "l12", hanzi: "房间", pinyin: "fángjiān", meaning: "방", pos: "명사", example_zh: "请把你的房间收拾干净。", example_py: "Qǐng bǎ nǐ de fángjiān shōushi gānjìng.", example_ko: "네 방을 깨끗이 정리해라." },
-            { id: 13, stage: "l12", hanzi: "身体", pinyin: "shēntǐ", meaning: "몸, 건강", pos: "명사", example_zh: "注意身体，别太晚睡觉。", example_py: "Zhùyì shēntǐ, bié tài wǎn shuìjiào.", example_ko: "건강에 유의하고 너무 늦게 자지 마." },
-            { id: 14, stage: "l12", hanzi: "天气", pinyin: "tiānqì", meaning: "날씨", pos: "명사", example_zh: "今天天气晴朗，非常适合散步。", example_py: "Jīntiān tiānqì qínglǎng, fēicháng shìhé sànbù.", example_ko: "오늘 날씨가 맑아서 산책하기에 아주 좋다." },
-            { id: 15, stage: "l12", hanzi: "音乐", pinyin: "yīnyuè", meaning: "음악", pos: "명사", example_zh: "听音乐可以让心情放松。", example_py: "Tīng yīnyuè kěyǐ ràng xīnqíng fàngsōng.", example_ko: "음악을 들으면 기분을 편안하게 할 수 있다." },
-            { id: 16, stage: "l12", hanzi: "便宜", pinyin: "piányi", meaning: "싸다, 저렴하다", pos: "형용사", example_zh: "这家水果店的东西又新鲜又便宜。", example_py: "Zhè jiā shuǐguǒdiàn de dōngxi yòu xīnxiān yòu piányi.", example_ko: "이 과일가게 물건은 신선하면서도 저렴하다." },
-            { id: 17, stage: "l12", hanzi: "介绍", pinyin: "jièshào", meaning: "소개하다, 소개", pos: "동사/명사", example_zh: "我来介绍一下我的新朋友。", example_py: "Wǒ lái jièshào yíxià wǒ de xīn péngyou.", example_ko: "내 새 친구를 소개할게요." },
-            { id: 18, stage: "l12", hanzi: "开始", pinyin: "kāishǐ", meaning: "시작하다, 시작", pos: "동사/명사", example_zh: "汉语课早上九点正式开始。", example_py: "Hànyǔkè zǎoshang jiǔ diǎn zhèngshì kāishǐ.", example_ko: "중국어 수업은 아침 9시에 정식으로 시작한다." },
-            { id: 19, stage: "l12", hanzi: "已经", pinyin: "yǐjīng", meaning: "이미, 벌써", pos: "부사", example_zh: "火车已经开走了，我们等下一班吧。", example_py: "Huǒchē yǐjīng kāizǒu le, wǒmen děng xià yì bān ba.", example_ko: "기차가 이미 떠나버렸으니 다음 편을 기다리자." },
-            { id: 20, stage: "l12", hanzi: "一起", pinyin: "yìqǐ", meaning: "함께, 같이", pos: "부사", example_zh: "晚上我们一起去吃晚饭吧。", example_py: "Wǎnshang wǒmen yìqǐ qù chī wǎnfàn ba.", example_ko: "저녁에 우리 같이 저녁 먹으러 가자." },
-
-            // --- [3급 신규 (500단어) 스타터 어휘] ---
             { id: 501, stage: "l3", hanzi: "安排", pinyin: "ānpái", meaning: "안배하다, 계획하다", pos: "동사/명사", example_zh: "老师已经安排好了明天的日程。", example_py: "Lǎoshī yǐjīng ānpái hǎo le míngtiān de rìchéng.", example_ko: "선생님께서 이미 내일 일정을 계획해 두셨다." },
             { id: 502, stage: "l3", hanzi: "保护", pinyin: "bǎohù", meaning: "보호하다", pos: "동사", example_zh: "我们每个人都应该保护环境。", example_py: "Wǒmen měi gè rén dōu yīnggāi bǎohù huánjìng.", example_ko: "우리 모두는 환경을 보호해야 한다." },
             { id: 503, stage: "l3", hanzi: "表情", pinyin: "biǎoqíng", meaning: "표정", pos: "명사", example_zh: "看他的表情，好像发生了什么高兴的事。", example_py: "Kàn tā de biǎoqíng, hǎoxiàng fāshēng le shénme gāoxìng de shì.", example_ko: "그의 표정을 보니 기쁜 일이 생긴 것 같다." },
             { id: 504, stage: "l3", hanzi: "表现", pinyin: "biǎoxiàn", meaning: "표현하다, 나타내다 / 성과", pos: "동사/명사", example_zh: "她在这次活动中表现得非常出色。", example_py: "Tā zài zhè cì huódòng zhōng biǎoxiàn de fēicháng chūsè.", example_ko: "그녀는 이번 활동에서 매우 뛰어난 모습을 보였다." },
-            { id: 505, stage: "l3", hanzi: "采访", pinyin: "cǎifǎng", meaning: "취재하다, 인터뷰하다", pos: "동사", example_zh: "记者正在采访那位著名的作家。", example_py: "Jìzhě zhèngzài cǎifǎng nà wèi zhùmíng de zuòjiā.", example_ko: "기자가 지금 저 유명한 작가를 인터뷰하고 있다." },
-            { id: 506, stage: "l3", hanzi: "差不多", pinyin: "chàbuduō", meaning: "거의, 비슷하다", pos: "형용사/부사", example_zh: "我们俩的看法差不多。", example_py: "Wǒmen liǎ de kànfǎ chàbuduō.", example_ko: "우리 둘의 생각은 거의 비슷하다." },
-            { id: 507, stage: "l3", hanzi: "成为", pinyin: "chéngwéi", meaning: "~이 되다", pos: "동사", example_zh: "他长大以后想成为一名医生。", example_py: "Tā zhǎngdà yǐhòu xiǎng chéngwéi yì míng yīshēng.", example_ko: "그는 커서 의사가 되고 싶어 한다." },
-            { id: 508, stage: "l3", hanzi: "诚实", pinyin: "chéngshí", meaning: "정직하다, 성실하다", pos: "형용사", example_zh: "他是一个非常诚实的人，从不说谎。", example_py: "Tā shì yí gè fēicháng chéngshí de rén, cóng bù shuōhuǎng.", example_ko: "그는 매우 정직한 사람이라서 결코 거짓말하지 않는다." },
-            { id: 509, stage: "l3", hanzi: "传统", pinyin: "chuántǒng", meaning: "전통, 전통적인", pos: "명사/형용사", example_zh: "中秋节是中国重要的传统节日。", example_py: "Zhōngqiūjié shì Zhōngguó zhòngyào de chuántǒng jiérì.", example_ko: "중추절은 중국의 중요한 전통 명절이다." },
-            { id: 510, stage: "l3", hanzi: "打扰", pinyin: "dǎrǎo", meaning: "방해하다, 폐를 끼치다", pos: "동사", example_zh: "对不起，打扰一下，请问邮局在哪儿？", example_py: "Duìbuqǐ, dǎrǎo yíxià, qǐngwèn yóujú zài nǎr?", example_ko: "실례합니다, 잠시만요, 우체국이 어디에 있나요?" },
-            { id: 511, stage: "l3", hanzi: "大概", pinyin: "dàgài", meaning: "대략, 아마도", pos: "부사/형용사", example_zh: "从这里到地铁站大概需要十分钟。", example_py: "Cóng zhèlǐ dào dìtiězhàn dàgài xūyào shí fēnzhōng.", example_ko: "여기서 지하철역까지 대략 10분이 걸린다." },
-            { id: 512, stage: "l3", hanzi: "发展", pinyin: "fāzhǎn", meaning: "발전하다, 발전", pos: "동사/명사", example_zh: "近年来，这里的交通发展得很快。", example_py: "Jìnnián lái, zhèlǐ de jiāotōng fāzhǎn de hěn kuài.", example_ko: "최근 몇 년간 이곳 교통이 매우 빠르게 발전했다." },
-            { id: 513, stage: "l3", hanzi: "丰富", pinyin: "fēngfù", meaning: "풍부하다", pos: "형용사", example_zh: "他有很丰富的学习经验。", example_py: "Tā yǒu hěn fēngfù de xuéxí jīngyàn.", example_ko: "그는 매우 풍부한 학습 경험을 가지고 있다." },
-            { id: 514, stage: "l3", hanzi: "负责", pinyin: "fùzé", meaning: "책임지다, 담당하다", pos: "동사", example_zh: "这次活动由李老师负责安排。", example_py: "Zhè cì huódòng yóu Lǐ lǎoshī fùzé ānpái.", example_ko: "이번 활동은 이 선생님께서 책임지고 계획하신다." },
-            { id: 515, stage: "l3", hanzi: "改变", pinyin: "gǎibiàn", meaning: "바꾸다, 변화하다", pos: "동사/명사", example_zh: "学习方法改变以后，成绩提高了。", example_py: "Xuéxí fāngfǎ gǎibiàn yǐhòu, chéngjì tígāo le.", example_ko: "학습 방법을 바꾼 후 성적이 올랐다." },
-            { id: 516, stage: "l3", hanzi: "感觉", pinyin: "gǎnjué", meaning: "느끼다, 느낌", pos: "동사/명사", example_zh: "你今天感觉怎么样？", example_py: "Nǐ jīntiān gǎnjué zěnmeyàng?", example_ko: "너 오늘 컨디션(느낌)이 어떠니?" },
-            { id: 517, stage: "l3", hanzi: "鼓励", pinyin: "gǔlì", meaning: "격려하다, 격려", pos: "동사/명사", example_zh: "遇到困难时，朋友的鼓励很重要。", example_py: "Yùdào kùnnan shí, péngyou de gǔlì hěn zhòngyào.", example_ko: "어려움을 겪을 때 친구의 격려가 중요하다." },
-            { id: 518, stage: "l3", hanzi: "合适", pinyin: "héshì", meaning: "적합하다, 알맞다", pos: "형용사", example_zh: "这件衣服大小正合适。", example_py: "Zhè jiàn yīfu dàxiǎo zhèng héshì.", example_ko: "이 옷은 크기가 딱 알맞다." },
-            { id: 519, stage: "l3", hanzi: "互相", pinyin: "hùxiāng", meaning: "서로, 상호", pos: "부사", example_zh: "同学之间应该互相帮助。", example_py: "Tóngxué zhījiān yīnggāi hùxiāng bāngzhù.", example_ko: "학우들끼리는 서로 도와야 한다." },
-            { id: 520, stage: "l3", hanzi: "坚持", pinyin: "jiānchí", meaning: "꾸준히 하다, 견지하다", pos: "동사", example_zh: "只要坚持每天练习，汉语就会进步。", example_py: "Zhǐyào jiānchí měitiān liànxí, Hànyǔ jiù huì jìnbù.", example_ko: "매일 꾸준히 연습하기만 하면 중국어가 늘 것이다." },
-            { id: 521, stage: "l3", hanzi: "建议", pinyin: "jiànyì", meaning: "제안하다, 제안", pos: "동사/명사", example_zh: "老师给我们提了一个好建议。", example_py: "Lǎoshī gěi wǒmen tí le yí gè hǎo jiànyì.", example_ko: "선생님께서 우리에게 좋은 제안을 해 주셨다." },
-            { id: 522, stage: "l3", hanzi: "紧张", pinyin: "jǐnzhāng", meaning: "긴장하다", pos: "형용사", example_zh: "考试前我有一点儿紧张。", example_py: "Kǎoshì qián wǒ yǒu yìdiǎnr jǐnzhāng.", example_ko: "시험 전에 나는 조금 긴장된다." },
-            { id: 523, stage: "l3", hanzi: "经验", pinyin: "jīngyàn", meaning: "경험", pos: "명사", example_zh: "多做练习可以积累经验。", example_py: "Duō zuò liànxí kěyǐ jīlěi jīngyàn.", example_ko: "연습을 많이 하면 경험을 쌓을 수 있다." },
-            { id: 524, stage: "l3", hanzi: "考虑", pinyin: "kǎolǜ", meaning: "고려하다, 생각하다", pos: "동사", example_zh: "这个问题我需要认真考虑一下。", example_py: "Zhège wèntí wǒ xūyào rènzhēn kǎolǜ yíxià.", example_ko: "이 문제는 진지하게 좀 생각해 봐야 한다." },
-            { id: 525, stage: "l3", hanzi: "理解", pinyin: "lǐjiě", meaning: "이해하다, 이해", pos: "동사/명사", example_zh: "听懂句子以后就容易理解了。", example_py: "Tīngdǒng jùzi yǐhòu jiù róngyì lǐjiě le.", example_ko: "문장을 알아들은 후에는 이해하기 쉽다." },
-            { id: 526, stage: "l3", hanzi: "联系", pinyin: "liánxì", meaning: "연락하다, 연락", pos: "동사/명사", example_zh: "到了以后请发消息联系我。", example_py: "Dào le yǐhòu qǐng fā xiāoxi liánxì wǒ.", example_ko: "도착한 후에 메시지를 보내 연락해 주세요." },
-            { id: 527, stage: "l3", hanzi: "熟悉", pinyin: "shúxī", meaning: "익숙하다, 잘 알다", pos: "동사/형용사", example_zh: "我对这里的环境已经很熟悉了。", example_py: "Wǒ duì zhèlǐ de huánjìng yǐjīng hěn shúxī le.", example_ko: "나는 이곳 환경에 이미 매우 익숙해졌다." },
-            { id: 528, stage: "l3", hanzi: "提醒", pinyin: "tíxǐng", meaning: "일깨워 주다, 주의를 주다", pos: "동사", example_zh: "谢谢你提醒我带准考证。", example_py: "Xièxie nǐ tíxǐng wǒ dài zhǔnkǎozhèng.", example_ko: "수험표 챙기라고 알려 줘서 고마워." },
-            { id: 529, stage: "l3", hanzi: "通过", pinyin: "tōngguò", meaning: "통과하다, 합격하다", pos: "동사", example_zh: "祝你顺利通过HSK三级考试！", example_py: "Zhù nǐ shùnlì tōngguò HSK sān jí kǎoshì!", example_ko: "HSK 3급 시험에 순조롭게 합격하길 빌어!" },
-            { id: 530, stage: "l3", hanzi: "压力", pinyin: "yālì", meaning: "압력, 스트레스", pos: "명사", example_zh: "散步和听歌能减轻压力。", example_py: "Sànbù hé tīnggē néng jiǎnqīng yālì.", example_ko: "산책과 노래 듣기는 스트레스를 줄여준다." }
+            { id: 505, stage: "l3", hanzi: "采访", pinyin: "cǎifǎng", meaning: "취재하다, 인터뷰하다", pos: "동사", example_zh: "记者正在采访那位著名的作家。", example_py: "Jìzhě zhèngzài cǎifǎng nà wèi zhùmíng de zuòjiā.", example_ko: "기자가 지금 저 유명한 작가를 인터뷰하고 있다." }
         ];
 
-        // =========================================================================
-        // 2. 앱 상태 및 LocalStorage 저장소
-        // =========================================================================
         const STORAGE_KEYS = {
             WORDS: 'hsk3_1000_words_v1',
             PROGRESS: 'hsk3_1000_progress_v1',
@@ -327,20 +276,20 @@
                 streak: 1,
                 lastStudyDate: new Date().toISOString().split('T')[0],
                 todayCount: 0,
-                dailyNewGoal: 24 // 기본 6주 완성 기준 24단어/일
+                dailyNewGoal: 24
             },
             settings: {
                 ttsSpeed: 1.0,
-                hidePinyinOnCard: true // HSK 3.0 무병음 시험 스타일 기본 활성화
+                hidePinyinOnCard: true
             },
             flashcard: {
-                filter: 'all', // 'all' | 'l12' | 'l3' | 'wrong' | 'bookmarked'
+                filter: 'all',
                 queue: [],
                 currentIndex: 0,
                 isFlipped: false
             },
             quiz: {
-                mode: 'hanzi_to_ko', // 'hanzi_to_ko' | 'ko_to_hanzi' | 'listening' | 'fill_blank'
+                mode: 'hanzi_to_ko',
                 active: false,
                 questions: [],
                 currentQ: 0,
@@ -350,7 +299,7 @@
             },
             wordbook: {
                 search: '',
-                filter: 'all' // 'all' | 'l12' | 'l3' | 'custom' | 'mastered' | 'wrong' | 'bookmarked'
+                filter: 'all'
             }
         };
 
@@ -405,7 +354,6 @@
 
                 updateTtsSpeedUI();
             } catch (err) {
-                console.error("Failed to load state:", err);
                 state.words = [...DEFAULT_HSK3_1000_WORDS];
             }
         }
@@ -424,7 +372,7 @@
         function getWordProgress(id) {
             if (!state.progress[id]) {
                 state.progress[id] = {
-                    status: 'new', // 'new' | 'learning' | 'mastered'
+                    status: 'new',
                     interval: 0,
                     reps: 0,
                     ease: 2.5,
@@ -457,15 +405,11 @@
             saveToStorage();
         }
 
-        // =========================================================================
-        // 3. 중국어 TTS 발음 엔진 (0.75x / 1.0x)
-        // =========================================================================
         function speakChinese(text, btnElement = null) {
             if (!('speechSynthesis' in window)) {
                 showToast("이 브라우저는 음성 발음 기능을 지원하지 않습니다.", "error");
                 return;
             }
-
             try {
                 window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(text);
@@ -483,7 +427,6 @@
                     utterance.onend = () => btnElement.classList.remove('speaking-pulse');
                     utterance.onerror = () => btnElement.classList.remove('speaking-pulse');
                 }
-
                 window.speechSynthesis.speak(utterance);
             } catch (err) {
                 showToast("음성 재생 중 오류가 발생했습니다.", "error");
@@ -502,9 +445,6 @@
             if (label) label.textContent = state.settings.ttsSpeed === 0.75 ? '0.75x' : '1.0x';
         }
 
-        // =========================================================================
-        // 4. 유틸리티
-        // =========================================================================
         function stripTones(str) {
             if (!str) return '';
             return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, '');
@@ -553,7 +493,6 @@
 
         function switchTab(tabName) {
             state.currentTab = tabName;
-
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const active = btn.dataset.tab === tabName;
                 if (active) {
@@ -580,9 +519,6 @@
             lucide.createIcons();
         }
 
-        // =========================================================================
-        // 5. [탭 1] 홈 — 1,000단어 누적 목표 & 6주 로드맵 대시보드
-        // =========================================================================
         function selectDailyNewGoal(wordsPerDay) {
             state.stats.dailyNewGoal = parseInt(wordsPerDay, 10) || 24;
             saveToStorage();
@@ -612,24 +548,19 @@
                 if (p.wrongCount > 0) wrong++;
             });
 
-            // 1,000단어 누적 기준 진행률 및 예상 완주 계산
             const remainingWords = Math.max(0, HSK3_CUMULATIVE_TARGET - mastered);
             const daysRemaining = remainingWords === 0 ? 0 : Math.ceil(remainingWords / Math.max(1, state.stats.dailyNewGoal));
             const estDate = new Date(Date.now() + daysRemaining * 86400000);
             const estDateStr = `${estDate.getMonth() + 1}월 ${estDate.getDate()}일`;
             const overallPercent = Math.min(100, ((mastered / HSK3_CUMULATIVE_TARGET) * 100).toFixed(1));
             const todayPercent = Math.min(100, Math.round((state.stats.todayCount / Math.max(1, state.stats.dailyNewGoal)) * 100));
-
             const l12Percent = Math.min(100, Math.round((l12Mastered / STAGE_12_TARGET) * 100));
             const l3Percent = Math.min(100, Math.round((l3Mastered / STAGE_3_TARGET) * 100));
 
             const main = document.getElementById('main-content');
             main.innerHTML = `
                 <div class="p-4 space-y-4">
-                    <!-- 1,000단어 누적 목표 트래커 카드 -->
                     <div class="bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 rounded-3xl p-5 text-white shadow-lg shadow-indigo-200 relative overflow-hidden">
-                        <div class="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
-
                         <div class="flex items-center justify-between mb-3">
                             <span class="px-2.5 py-1 bg-white/15 backdrop-blur-sm rounded-full text-xs font-bold">
                                 🔥 연속 ${state.stats.streak}일 학습 중
@@ -638,7 +569,6 @@
                                 1,000단어 목표 · ${overallPercent}%
                             </span>
                         </div>
-
                         <div class="flex items-end justify-between mb-2">
                             <div>
                                 <p class="text-indigo-100 text-xs mb-0.5">누적 암기 완료</p>
@@ -651,12 +581,9 @@
                                 <p class="text-[11px] text-indigo-100">예상 완주: ${estDateStr}</p>
                             </div>
                         </div>
-
                         <div class="w-full h-2.5 bg-indigo-950/40 rounded-full overflow-hidden mb-3">
                             <div class="h-full bg-gradient-to-r from-amber-300 to-emerald-300 rounded-full transition-all duration-500" style="width: ${Math.max(2, overallPercent)}%"></div>
                         </div>
-
-                        <!-- 오늘 학습량 바 -->
                         <div class="bg-white/10 rounded-2xl p-3">
                             <div class="flex items-center justify-between text-xs mb-1.5">
                                 <span class="font-bold text-indigo-50">오늘 학습 활동</span>
@@ -668,13 +595,11 @@
                         </div>
                     </div>
 
-                    <!-- 1~2급 누적(500) vs 3급 신규(500) 구성 비율 -->
                     <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
                         <div class="flex items-center justify-between">
                             <h2 class="font-extrabold text-slate-900 text-sm">HSK 3.0 3급 어휘 구성 (총 1,000단어)</h2>
                             <span class="text-[11px] text-slate-400 font-semibold">내장 ${totalLoaded}개</span>
                         </div>
-
                         <div class="grid grid-cols-2 gap-2.5">
                             <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
                                 <div class="flex items-center justify-between text-xs font-bold text-emerald-900 mb-1">
@@ -686,7 +611,6 @@
                                     <div class="h-full bg-emerald-600 rounded-full" style="width: ${l12Percent}%"></div>
                                 </div>
                             </div>
-
                             <div class="p-3 rounded-2xl bg-violet-50/70 border border-violet-200/70">
                                 <div class="flex items-center justify-between text-xs font-bold text-violet-900 mb-1">
                                     <span>3급 신규</span>
@@ -700,7 +624,6 @@
                         </div>
                     </div>
 
-                    <!-- 일일 신규 단어 목표 선택기 (10주 / 8주 / 6주 / 4주) -->
                     <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
                         <div class="flex items-center justify-between mb-2.5">
                             <h2 class="font-extrabold text-slate-900 text-sm">일일 신규 단어 목표 선택</h2>
@@ -724,7 +647,6 @@
                         </div>
                     </div>
 
-                    <!-- 빠른 시작 버튼 -->
                     <div class="grid grid-cols-2 gap-3">
                         <button onclick="startFilteredFlashcard('all')" class="bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-2xl shadow-md shadow-indigo-200 active:scale-[0.98] transition text-left flex flex-col justify-between">
                             <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center mb-3">
@@ -735,7 +657,6 @@
                                 <div class="text-[11px] text-indigo-100 mt-0.5">병음 숨김 실전 카드</div>
                             </div>
                         </button>
-
                         <button onclick="switchTab('quiz')" class="bg-white hover:bg-slate-50 border border-slate-200 p-4 rounded-2xl shadow-sm active:scale-[0.98] transition text-left flex flex-col justify-between">
                             <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
                                 <i data-lucide="check-square" class="w-5 h-5"></i>
@@ -746,35 +667,10 @@
                             </div>
                         </button>
                     </div>
-
-                    <!-- 6주 학습 로드맵 요약 -->
-                    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
-                        <div class="flex items-center justify-between mb-3">
-                            <h2 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
-                                <i data-lucide="map" class="w-4 h-4 text-indigo-600"></i>
-                                6주(42일) 1,000단어 로드맵
-                            </h2>
-                            <span class="text-[11px] text-slate-400 font-semibold">학습중 ${learning}단어</span>
-                        </div>
-                        <div class="space-y-2">
-                            ${SIX_WEEK_ROADMAP.map(item => `
-                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                                    <div class="flex items-center gap-2 mb-0.5">
-                                        <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[10px] font-extrabold">${item.week}</span>
-                                        <span class="text-xs font-bold text-slate-900">${item.title}</span>
-                                    </div>
-                                    <p class="text-[11px] text-slate-500 leading-relaxed pl-0.5">${item.desc}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
                 </div>
             `;
         }
 
-        // =========================================================================
-        // 6. [탭 2] 플래시카드 — SRS 간격 반복 + 병음 숨김(실전 모드) + TTS
-        // =========================================================================
         function startFilteredFlashcard(filterType) {
             state.flashcard.filter = filterType;
             switchTab('flashcard');
@@ -783,7 +679,6 @@
         function prepareFlashcardQueue() {
             const filter = state.flashcard.filter;
             const now = Date.now();
-
             let list = state.words.filter(w => {
                 const p = getWordProgress(w.id);
                 if (filter === 'l12') return w.stage === 'l12';
@@ -792,18 +687,13 @@
                 if (filter === 'bookmarked') return p.bookmarked;
                 return true;
             });
-
             list.sort((a, b) => {
                 const pa = getWordProgress(a.id);
                 const pb = getWordProgress(b.id);
                 if (pa.status === 'mastered' && pb.status !== 'mastered') return 1;
                 if (pa.status !== 'mastered' && pb.status === 'mastered') return -1;
-                const aDue = pa.status !== 'new' && pa.nextReview <= now ? 0 : 1;
-                const bDue = pb.status !== 'new' && pb.nextReview <= now ? 0 : 1;
-                if (aDue !== bDue) return aDue - bDue;
                 return a.id - b.id;
             });
-
             state.flashcard.queue = list;
             state.flashcard.currentIndex = 0;
             state.flashcard.isFlipped = false;
@@ -821,70 +711,27 @@
             saveToStorage();
             renderFlashcard();
             lucide.createIcons();
-            showToast(state.settings.hidePinyinOnCard ? "병음 숨김(실전 모드) 켜짐" : "병음 표시 모드 켜짐");
         }
 
         function flipFlashcard() {
             state.flashcard.isFlipped = !state.flashcard.isFlipped;
             const inner = document.getElementById('flashcard-inner');
-            if (inner) {
-                inner.classList.toggle('rotate-y-180', state.flashcard.isFlipped);
-            }
-            const ratingArea = document.getElementById('srs-rating-area');
-            if (ratingArea) {
-                ratingArea.classList.toggle('opacity-40', !state.flashcard.isFlipped);
-                ratingArea.classList.toggle('pointer-events-none', !state.flashcard.isFlipped);
-            }
+            if (inner) inner.classList.toggle('rotate-y-180', state.flashcard.isFlipped);
         }
 
         function rateFlashcard(rating) {
             const word = state.flashcard.queue[state.flashcard.currentIndex];
             if (!word) return;
-
             const p = getWordProgress(word.id);
-            const now = Date.now();
-            const dayMs = 86400000;
-
-            if (rating === 1) {
-                // 다시
-                p.status = 'learning';
-                p.reps = 0;
-                p.interval = 0;
-                p.wrongCount += 1;
-                p.nextReview = now + 60 * 1000;
-                state.flashcard.queue.push(word);
-            } else if (rating === 2) {
-                // 어려움
-                p.status = 'learning';
-                p.reps += 1;
-                p.interval = Math.max(0.5, Number((p.interval * 1.2).toFixed(1)));
-                p.nextReview = now + 12 * 3600000;
-            } else if (rating === 3) {
-                // 알맞음
-                p.reps += 1;
-                p.interval = p.reps === 1 ? 1 : (p.reps === 2 ? 3 : Math.round(p.interval * p.ease));
-                p.status = p.reps >= 2 ? 'mastered' : 'learning';
-                p.nextReview = now + p.interval * dayMs;
-            } else if (rating === 4) {
-                // 쉬움
-                p.reps += 2;
-                p.interval = Math.max(4, Math.round((p.interval || 1) * p.ease * 1.3));
-                p.status = 'mastered';
-                p.nextReview = now + p.interval * dayMs;
-            }
-
+            if (rating === 1) { p.status = 'learning'; p.wrongCount += 1; }
+            else if (rating === 2) { p.status = 'learning'; }
+            else { p.status = 'mastered'; }
             recordStudyActivity();
             saveToStorage();
-
             state.flashcard.currentIndex += 1;
             state.flashcard.isFlipped = false;
             renderFlashcard();
             lucide.createIcons();
-
-            const nextWord = state.flashcard.queue[state.flashcard.currentIndex];
-            if (nextWord) {
-                setTimeout(() => speakChinese(nextWord.hanzi), 200);
-            }
         }
 
         function toggleBookmark(wordId, event) {
@@ -892,8 +739,6 @@
             const p = getWordProgress(wordId);
             p.bookmarked = !p.bookmarked;
             saveToStorage();
-            showToast(p.bookmarked ? "북마크에 추가했습니다." : "북마크를 해제했습니다.");
-
             if (state.currentTab === 'flashcard') renderFlashcard();
             else if (state.currentTab === 'wordbook') renderWordbookListOnly();
             lucide.createIcons();
@@ -904,960 +749,264 @@
             const queue = state.flashcard.queue;
             const idx = state.flashcard.currentIndex;
             const word = queue[idx];
-
-            const tabs = [
-                { id: 'all', label: '전체' },
-                { id: 'l12', label: '1~2급 기초' },
-                { id: 'l3', label: '3급 신규' },
-                { id: 'wrong', label: '오답노트' },
-                { id: 'bookmarked', label: '북마크' }
-            ];
-
-            const topHtml = `
-                <div class="p-4 pb-2">
-                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
-                        ${tabs.map(t => `
-                            <button onclick="setFlashcardFilter('${t.id}')"
-                                class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
-                                    state.flashcard.filter === t.id
-                                    ? 'bg-indigo-600 text-white shadow-xs'
-                                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
-                                }">
-                                ${t.label}
-                            </button>
-                        `).join('')}
-                    </div>
-
-                    <div class="flex items-center justify-between mt-1">
-                        <span class="text-xs font-bold text-slate-500">
-                            ${word ? `${idx + 1} / ${queue.length} 카드` : '세션 완료'}
-                        </span>
-                        <button onclick="toggleHidePinyin()"
-                            class="px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
-                                state.settings.hidePinyinOnCard
-                                ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                                : 'bg-white text-slate-600 border border-slate-200'
-                            }">
-                            <i data-lucide="${state.settings.hidePinyinOnCard ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5"></i>
-                            병음 숨김(실전 모드)
-                        </button>
-                    </div>
-                </div>
-            `;
-
             if (!word) {
-                main.innerHTML = topHtml + `
-                    <div class="p-6 flex flex-col items-center justify-center text-center mt-8">
-                        <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
-                            <i data-lucide="award" class="w-10 h-10"></i>
-                        </div>
-                        <h3 class="text-lg font-extrabold text-slate-900 mb-1">선택한 카드 세션을 완료했습니다!</h3>
-                        <p class="text-xs text-slate-500 mb-6 max-w-xs leading-relaxed">
-                            다른 단계 필터를 선택해 이어서 학습하거나 퀴즈로 실력을 점검해 보세요.
-                        </p>
-                        <div class="flex gap-2.5">
-                            <button onclick="setFlashcardFilter('all')" class="px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
-                                전체 카드 다시 보기
-                            </button>
-                            <button onclick="switchTab('quiz')" class="px-4 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-200">
-                                퀴즈 풀기 →
-                            </button>
-                        </div>
-                    </div>
-                `;
+                main.innerHTML = `<div class="p-6 text-center mt-8"><p class="text-sm font-bold text-slate-700 mb-3">카드 세션을 마쳤습니다.</p><button onclick="setFlashcardFilter('all')" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold">처음부터 다시 보기</button></div>`;
                 return;
             }
-
             const p = getWordProgress(word.id);
-            const statusBadge = {
-                new: '<span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[11px] font-bold">미학습</span>',
-                learning: '<span class="px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-[11px] font-bold">학습중</span>',
-                mastered: '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded text-[11px] font-bold">암기완료</span>'
-            }[p.status];
-
-            main.innerHTML = topHtml + `
-                <div class="px-4 flex flex-col items-center">
-                    <div onclick="flipFlashcard()" class="w-full h-[355px] perspective-1000 cursor-pointer my-2">
+            main.innerHTML = `
+                <div class="p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500">${idx + 1} / ${queue.length} 카드</span>
+                        <button onclick="toggleHidePinyin()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">병음 숨김(${state.settings.hidePinyinOnCard ? 'ON' : 'OFF'})</button>
+                    </div>
+                    <div onclick="flipFlashcard()" class="w-full h-[320px] perspective-1000 cursor-pointer">
                         <div id="flashcard-inner" class="w-full h-full relative preserve-3d ${state.flashcard.isFlipped ? 'rotate-y-180' : ''}">
-
-                            <!-- 앞면 -->
-                            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-slate-200/90 shadow-lg p-6 flex flex-col justify-between">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-1.5">
-                                        ${getStageBadgeHtml(word.stage)}
-                                        ${statusBadge}
-                                    </div>
-                                    <button onclick="toggleBookmark(${word.id}, event)" class="p-2 rounded-full hover:bg-slate-100 transition ${p.bookmarked ? 'text-amber-500' : 'text-slate-300'}">
-                                        <i data-lucide="star" class="w-5 h-5 ${p.bookmarked ? 'fill-amber-400' : ''}"></i>
-                                    </button>
-                                </div>
-
-                                <div class="text-center my-auto">
-                                    <div class="font-zh text-6xl font-black text-slate-900 tracking-wide mb-3">
-                                        ${word.hanzi}
-                                    </div>
-                                    ${state.settings.hidePinyinOnCard
-                                        ? `<div class="text-xs text-slate-400 font-medium">HSK 3.0 실전 모드 · 병음 숨김</div>`
-                                        : `<div class="text-xl font-bold text-indigo-600">${word.pinyin}</div>`
-                                    }
-                                </div>
-
-                                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                                    <span class="text-[11px] text-slate-400 flex items-center gap-1">
-                                        <i data-lucide="rotate-cw" class="w-3 h-3"></i> 카드를 눌러 뜻과 예문 보기
-                                    </span>
-                                    <button onclick="event.stopPropagation(); speakChinese('${word.hanzi}', this)"
-                                        class="p-3 rounded-2xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 active:scale-95 transition relative">
-                                        <i data-lucide="volume-2" class="w-5 h-5"></i>
-                                    </button>
-                                </div>
+                            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between">
+                                <div class="flex justify-between">${getStageBadgeHtml(word.stage)}<button onclick="toggleBookmark(${word.id}, event)" class="${p.bookmarked ? 'text-amber-500' : 'text-slate-300'}">★</button></div>
+                                <div class="text-center my-auto"><div class="font-zh text-6xl font-black text-slate-900">${word.hanzi}</div>${state.settings.hidePinyinOnCard ? '' : `<div class="text-xl font-bold text-indigo-600 mt-2">${word.pinyin}</div>`}</div>
+                                <div class="flex justify-end"><button onclick="event.stopPropagation(); speakChinese('${word.hanzi}', this)" class="p-3 rounded-2xl bg-indigo-50 text-indigo-600"><i data-lucide="volume-2" class="w-5 h-5"></i></button></div>
                             </div>
-
-                            <!-- 뒷면 -->
-                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white rounded-3xl border-2 border-indigo-200 shadow-lg p-5 flex flex-col justify-between overflow-y-auto">
-                                <div>
-                                    <div class="flex items-center justify-between mb-2">
-                                        <div class="flex items-center gap-2">
-                                            <span class="font-zh text-2xl font-black text-slate-900">${word.hanzi}</span>
-                                            <span class="text-sm font-bold text-indigo-600">${word.pinyin}</span>
-                                        </div>
-                                        <button onclick="event.stopPropagation(); speakChinese('${word.hanzi}', this)"
-                                            class="p-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 relative">
-                                            <i data-lucide="volume-2" class="w-4 h-4"></i>
-                                        </button>
-                                    </div>
-
-                                    <div class="flex items-center gap-2 mb-4">
-                                        <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-xs font-bold">${word.pos}</span>
-                                        <span class="text-lg font-extrabold text-slate-900">${word.meaning}</span>
-                                    </div>
-
-                                    <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70">
-                                        <div class="flex items-center justify-between mb-1.5">
-                                            <span class="text-[11px] font-bold text-slate-400">실전 예문</span>
-                                            <button onclick="event.stopPropagation(); speakChinese('${word.example_zh.replace(/'/g, "\\'")}', this)"
-                                                class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-indigo-600 text-[11px] font-bold flex items-center gap-1 shadow-2xs relative">
-                                                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> 예문 듣기
-                                            </button>
-                                        </div>
-                                        <p class="font-zh text-base font-bold text-slate-900 leading-snug mb-1">${word.example_zh}</p>
-                                        ${word.example_py ? `<p class="text-xs text-indigo-600 font-medium mb-1.5">${word.example_py}</p>` : ''}
-                                        <p class="text-xs text-slate-600 leading-relaxed">${word.example_ko}</p>
-                                    </div>
-                                </div>
-
-                                <div class="text-center text-[11px] text-slate-400 mt-2">
-                                    아래 버튼으로 기억 정도를 기록하세요
-                                </div>
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-white rounded-3xl border-2 border-indigo-200 p-6 flex flex-col justify-center text-center">
+                                <div class="font-zh text-3xl font-black text-slate-900">${word.hanzi}</div>
+                                <div class="text-sm font-bold text-indigo-600 mb-2">${word.pinyin}</div>
+                                <div class="text-lg font-extrabold text-slate-900 mb-3">${word.meaning}</div>
+                                <p class="font-zh text-sm text-slate-700">${word.example_zh}</p>
+                                <p class="text-xs text-slate-500 mt-1">${word.example_ko}</p>
                             </div>
-
                         </div>
                     </div>
-
-                    <!-- SRS 평가 버튼 -->
-                    <div id="srs-rating-area" class="w-full mt-2 transition-opacity duration-200 ${state.flashcard.isFlipped ? '' : 'opacity-40 pointer-events-none'}">
-                        <div class="grid grid-cols-4 gap-2">
-                            <button onclick="rateFlashcard(1)" class="py-3 px-1 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-2xl flex flex-col items-center active:scale-95 transition">
-                                <span class="text-xs font-extrabold text-rose-700">다시</span>
-                                <span class="text-[10px] text-rose-500 mt-0.5">1분 후</span>
-                            </button>
-                            <button onclick="rateFlashcard(2)" class="py-3 px-1 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-2xl flex flex-col items-center active:scale-95 transition">
-                                <span class="text-xs font-extrabold text-amber-700">어려움</span>
-                                <span class="text-[10px] text-amber-600 mt-0.5">12시간 후</span>
-                            </button>
-                            <button onclick="rateFlashcard(3)" class="py-3 px-1 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-2xl flex flex-col items-center active:scale-95 transition">
-                                <span class="text-xs font-extrabold text-indigo-700">알맞음</span>
-                                <span class="text-[10px] text-indigo-500 mt-0.5">1~3일 후</span>
-                            </button>
-                            <button onclick="rateFlashcard(4)" class="py-3 px-1 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-2xl flex flex-col items-center active:scale-95 transition">
-                                <span class="text-xs font-extrabold text-emerald-700">쉬움</span>
-                                <span class="text-[10px] text-emerald-600 mt-0.5">암기완료</span>
-                            </button>
-                        </div>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="rateFlashcard(1)" class="py-2.5 bg-rose-50 text-rose-700 rounded-xl text-xs font-bold">다시</button>
+                        <button onclick="rateFlashcard(2)" class="py-2.5 bg-amber-50 text-amber-700 rounded-xl text-xs font-bold">어려움</button>
+                        <button onclick="rateFlashcard(3)" class="py-2.5 bg-indigo-50 text-indigo-700 rounded-xl text-xs font-bold">알맞음</button>
+                        <button onclick="rateFlashcard(4)" class="py-2.5 bg-emerald-50 text-emerald-700 rounded-xl text-xs font-bold">쉬움</button>
                     </div>
                 </div>
             `;
         }
 
-        // =========================================================================
-        // 7. [탭 3] 퀴즈 — 4가지 객관식 모드 + 점수 기록 + 자동 오답 노트
-        // =========================================================================
         function renderQuizHome() {
-            if (state.quiz.active) {
-                renderQuizQuestion();
-                return;
-            }
-
-            let wrongCount = 0;
-            state.words.forEach(w => {
-                if (getWordProgress(w.id).wrongCount > 0) wrongCount++;
-            });
-
-            const main = document.getElementById('main-content');
-            main.innerHTML = `
-                <div class="p-4 space-y-4">
-                    <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
-                        <div>
-                            <span class="px-2.5 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold">HSK 3.0 실전 퀴즈</span>
-                            <h2 class="text-xl font-black text-slate-900 mt-2 mb-1">4가지 유형 테스트</h2>
-                            <p class="text-xs text-slate-500">틀린 문제는 자동으로 <strong>오답 노트</strong>에 반영됩니다.</p>
-                        </div>
-                        <button onclick="startWrongQuiz()" class="px-3 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold shrink-0">
-                            오답 노트 (${wrongCount})
-                        </button>
-                    </div>
-
-                    <div class="space-y-3">
-                        <button onclick="startQuiz('hanzi_to_ko')" class="w-full bg-white p-4 rounded-2xl border border-slate-200 hover:border-indigo-400 shadow-sm flex items-center justify-between active:scale-[0.99] transition text-left">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-zh font-black text-xl">汉</div>
-                                <div>
-                                    <div class="font-bold text-slate-900 text-sm">1. 한자→뜻 퀴즈</div>
-                                    <div class="text-xs text-slate-500 mt-0.5">병음 없이 한자만 보고 한국어 뜻 고르기</div>
-                                </div>
-                            </div>
-                            <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
-                        </button>
-
-                        <button onclick="startQuiz('ko_to_hanzi')" class="w-full bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-400 shadow-sm flex items-center justify-between active:scale-[0.99] transition text-left">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-sm">뜻→한자</div>
-                                <div>
-                                    <div class="font-bold text-slate-900 text-sm">2. 뜻→한자 퀴즈</div>
-                                    <div class="text-xs text-slate-500 mt-0.5">한국어 의미에 맞는 중국어 단어 찾기</div>
-                                </div>
-                            </div>
-                            <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
-                        </button>
-
-                        <button onclick="startQuiz('listening')" class="w-full bg-white p-4 rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm flex items-center justify-between active:scale-[0.99] transition text-left">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                                    <i data-lucide="headphones" class="w-6 h-6"></i>
-                                </div>
-                                <div>
-                                    <div class="font-bold text-slate-900 text-sm">3. 발음 듣기 퀴즈</div>
-                                    <div class="text-xs text-slate-500 mt-0.5">원어민 중국어 발음을 듣고 뜻 맞추기</div>
-                                </div>
-                            </div>
-                            <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
-                        </button>
-
-                        <button onclick="startQuiz('fill_blank')" class="w-full bg-white p-4 rounded-2xl border border-violet-200 hover:border-violet-400 shadow-sm flex items-center justify-between active:scale-[0.99] transition text-left">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center font-zh font-black text-base">( )</div>
-                                <div>
-                                    <div class="font-bold text-slate-900 text-sm">4. 예문 빈칸 채우기</div>
-                                    <div class="text-xs text-slate-500 mt-0.5">문장 문맥에 맞는 중국어 어휘 선택</div>
-                                </div>
-                            </div>
-                            <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function startWrongQuiz() {
-            const wrongWords = state.words.filter(w => getWordProgress(w.id).wrongCount > 0);
-            if (wrongWords.length === 0) {
-                showToast("현재 오답 노트에 기록된 단어가 없습니다.", "info");
-                return;
-            }
-            if (state.words.length < 4) {
-                showToast("선택지 구성을 위해 최소 4개 이상의 단어가 필요합니다.", "error");
-                return;
-            }
-
-            const shuffled = [...wrongWords].sort(() => Math.random() - 0.5).slice(0, 10);
-            const questions = shuffled.map(target => {
-                const distractors = state.words.filter(w => w.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
-                return { target, options: [target, ...distractors].sort(() => Math.random() - 0.5) };
-            });
-
-            state.quiz = {
-                mode: 'hanzi_to_ko',
-                active: true,
-                questions,
-                currentQ: 0,
-                score: 0,
-                selectedOption: null,
-                isAnswered: false
-            };
-
-            renderQuizQuestion();
-            lucide.createIcons();
-        }
-
-        function startQuiz(mode) {
-            let pool = [...state.words];
-            if (mode === 'fill_blank') {
-                pool = pool.filter(w => w.example_zh && w.example_zh.includes(w.hanzi) && w.example_zh.length > w.hanzi.length + 2);
-            }
-
-            if (pool.length < 4 || state.words.length < 4) {
-                showToast("퀴즈를 진행하려면 최소 4개 이상의 단어가 필요합니다.", "error");
-                return;
-            }
-
-            const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
-            const questions = shuffled.map(target => {
-                const distractors = state.words
-                    .filter(w => w.id !== target.id)
-                    .sort(() => Math.random() - 0.5)
-                    .slice(0, 3);
-                return {
-                    target,
-                    options: [target, ...distractors].sort(() => Math.random() - 0.5)
-                };
-            });
-
-            state.quiz = {
-                mode,
-                active: true,
-                questions,
-                currentQ: 0,
-                score: 0,
-                selectedOption: null,
-                isAnswered: false
-            };
-
-            renderQuizQuestion();
-            lucide.createIcons();
-
-            if (mode === 'listening') {
-                setTimeout(() => speakChinese(questions[0].target.hanzi), 250);
-            }
-        }
-
-        function selectQuizOption(optionId) {
-            if (state.quiz.isAnswered) return;
-
-            const q = state.quiz.questions[state.quiz.currentQ];
-            state.quiz.selectedOption = optionId;
-            state.quiz.isAnswered = true;
-
-            const isCorrect = optionId === q.target.id;
-            const p = getWordProgress(q.target.id);
-
-            if (isCorrect) {
-                state.quiz.score += 1;
-                if (p.status === 'new') p.status = 'learning';
-                if (p.wrongCount > 0) p.wrongCount = Math.max(0, p.wrongCount - 1);
-            } else {
-                p.wrongCount += 1;
-                p.status = 'learning';
-            }
-
-            recordStudyActivity();
-            saveToStorage();
-            renderQuizQuestion();
-            lucide.createIcons();
-
-            speakChinese(q.target.hanzi);
-        }
-
-        function nextQuizQuestion() {
-            state.quiz.currentQ += 1;
-            state.quiz.selectedOption = null;
-            state.quiz.isAnswered = false;
-
-            if (state.quiz.currentQ >= state.quiz.questions.length) {
-                renderQuizResult();
-            } else {
-                renderQuizQuestion();
-                if (state.quiz.mode === 'listening') {
-                    const nextTarget = state.quiz.questions[state.quiz.currentQ].target;
-                    setTimeout(() => speakChinese(nextTarget.hanzi), 200);
-                }
-            }
-            lucide.createIcons();
-        }
-
-        function exitQuiz() {
-            state.quiz.active = false;
-            renderQuizHome();
-            lucide.createIcons();
-        }
-
-        function renderQuizQuestion() {
-            const q = state.quiz.questions[state.quiz.currentQ];
-            const totalQ = state.quiz.questions.length;
-            const mode = state.quiz.mode;
-
-            let promptHtml = '';
-            if (mode === 'hanzi_to_ko') {
-                promptHtml = `
-                    <div class="text-xs text-slate-400 font-bold mb-2">다음 한자의 뜻은?</div>
-                    <div class="font-zh text-5xl font-black text-slate-900 my-3">${q.target.hanzi}</div>
-                    ${state.quiz.isAnswered ? `<div class="text-sm font-bold text-indigo-600">${q.target.pinyin}</div>` : ''}
-                `;
-            } else if (mode === 'ko_to_hanzi') {
-                promptHtml = `
-                    <div class="text-xs text-slate-400 font-bold mb-2">다음 뜻에 알맞은 중국어 단어는?</div>
-                    <div class="text-2xl font-black text-slate-900 my-4">${q.target.meaning}</div>
-                    <span class="px-2.5 py-0.5 bg-slate-100 text-slate-600 rounded text-xs font-bold">${q.target.pos}</span>
-                `;
-            } else if (mode === 'listening') {
-                promptHtml = `
-                    <div class="text-xs text-slate-400 font-bold mb-3">발음을 듣고 알맞은 뜻을 고르세요</div>
-                    <button onclick="speakChinese('${q.target.hanzi}', this)"
-                        class="w-20 h-20 mx-auto rounded-full bg-indigo-600 text-white shadow-lg shadow-indigo-200 flex items-center justify-center active:scale-95 transition relative">
-                        <i data-lucide="volume-2" class="w-9 h-9"></i>
-                    </button>
-                    ${state.quiz.isAnswered
-                        ? `<div class="mt-3 font-zh text-xl font-black text-slate-900">${q.target.hanzi} <span class="text-sm text-indigo-600 font-bold">(${q.target.pinyin})</span></div>`
-                        : `<div class="mt-3 text-xs text-slate-400">버튼을 눌러 발음 다시 듣기</div>`
-                    }
-                `;
-            } else if (mode === 'fill_blank') {
-                const sentenceWithBlank = q.target.example_zh.replace(
-                    q.target.hanzi,
-                    state.quiz.isAnswered
-                        ? `<span class="px-2 py-0.5 mx-1 bg-indigo-100 text-indigo-700 rounded-lg font-black underline">${q.target.hanzi}</span>`
-                        : `<span class="px-4 py-0.5 mx-1 bg-slate-100 text-indigo-600 rounded-lg font-black border-b-2 border-indigo-500">（　　）</span>`
-                );
-                promptHtml = `
-                    <div class="text-xs text-slate-400 font-bold mb-3">문맥에 맞는 빈칸 단어를 고르세요</div>
-                    <div class="font-zh text-xl font-bold text-slate-900 leading-relaxed my-3 text-left bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                        ${sentenceWithBlank}
-                    </div>
-                    <div class="text-xs text-slate-500 text-left px-1">해석: ${q.target.example_ko}</div>
-                `;
-            }
-
-            const main = document.getElementById('main-content');
-            main.innerHTML = `
-                <div class="p-4 space-y-4">
-                    <div class="flex items-center justify-between gap-3">
-                        <button onclick="exitQuiz()" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-800">
-                            <i data-lucide="x" class="w-4 h-4"></i>
-                        </button>
-                        <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: ${((state.quiz.currentQ + 1) / totalQ) * 100}%"></div>
-                        </div>
-                        <span class="text-xs font-extrabold text-slate-600">${state.quiz.currentQ + 1} / ${totalQ}</span>
-                    </div>
-
-                    <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm text-center">
-                        ${promptHtml}
-                    </div>
-
-                    <div class="space-y-2.5">
-                        ${q.options.map((opt, i) => {
-                            let btnClass = 'bg-white border-slate-200 text-slate-800 hover:border-indigo-300';
-                            if (state.quiz.isAnswered) {
-                                if (opt.id === q.target.id) {
-                                    btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-500/20';
-                                } else if (opt.id === state.quiz.selectedOption) {
-                                    btnClass = 'bg-rose-50 border-rose-500 text-rose-900';
-                                } else {
-                                    btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-60';
-                                }
-                            }
-
-                            const isHanziOption = mode === 'ko_to_hanzi' || mode === 'fill_blank';
-                            const labelContent = isHanziOption
-                                ? `<span class="font-zh text-xl font-black">${opt.hanzi}</span> ${state.quiz.isAnswered ? `<span class="text-xs text-slate-500 ml-2">(${opt.pinyin} · ${opt.meaning})</span>` : ''}`
-                                : `<span class="font-bold text-sm">${opt.meaning}</span>`;
-
-                            return `
-                                <button onclick="selectQuizOption(${opt.id})"
-                                    class="w-full p-4 rounded-2xl border-2 text-left flex items-center justify-between transition ${btnClass}">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold flex items-center justify-center shrink-0">
-                                            ${['A', 'B', 'C', 'D'][i]}
-                                        </span>
-                                        <div>${labelContent}</div>
-                                    </div>
-                                    ${state.quiz.isAnswered && opt.id === q.target.id ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>' : ''}
-                                    ${state.quiz.isAnswered && opt.id === state.quiz.selectedOption && opt.id !== q.target.id ? '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>' : ''}
-                                </button>
-                            `;
-                        }).join('')}
-                    </div>
-
-                    ${state.quiz.isAnswered ? `
-                        <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-3.5 text-xs">
-                            <div class="font-bold text-indigo-900 mb-1">💡 예문: ${q.target.example_zh}</div>
-                            <div class="text-indigo-700">${q.target.example_ko}</div>
-                        </div>
-                        <button onclick="nextQuizQuestion()" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-sm shadow-md shadow-indigo-200 transition">
-                            ${state.quiz.currentQ + 1 < totalQ ? '다음 문제 →' : '퀴즈 결과 보기'}
-                        </button>
-                    ` : ''}
-                </div>
-            `;
-        }
-
-        function renderQuizResult() {
-            const total = state.quiz.questions.length;
-            const score = state.quiz.score;
-            const percent = Math.round((score / total) * 100);
-
-            const main = document.getElementById('main-content');
-            main.innerHTML = `
-                <div class="p-6 text-center space-y-5 mt-4">
-                    <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex flex-col items-center justify-center shadow-lg">
-                        <span class="text-2xl font-black">${percent}점</span>
-                        <span class="text-[11px] text-indigo-100">${score} / ${total} 정답</span>
-                    </div>
-
-                    <div>
-                        <h2 class="text-xl font-black text-slate-900">
-                            ${percent >= 80 ? '훌륭한 정답률입니다! 🎉' : (percent >= 50 ? '좋아요! 틀린 단어만 다시 복습해 보세요.' : '오답 노트에 기록된 단어를 먼저 훑어보세요!')}
-                        </h2>
-                        <p class="text-xs text-slate-500 mt-1">학습 기록이 오늘 목표에 반영되었습니다.</p>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3 pt-2">
-                        <button onclick="startQuiz('${state.quiz.mode}')" class="py-3.5 bg-indigo-600 text-white rounded-2xl font-bold text-xs shadow-md shadow-indigo-200">
-                            다시 풀기
-                        </button>
-                        <button onclick="exitQuiz()" class="py-3.5 bg-white border border-slate-200 text-slate-700 rounded-2xl font-bold text-xs">
-                            퀴즈 목록으로
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        // =========================================================================
-        // 8. [탭 4] 단어장 — 성조 무시 병음·한자·한국어 검색 + 단계 필터
-        // =========================================================================
-        function updateWordbookSearch(val) {
-            state.wordbook.search = val;
-            renderWordbookListOnly();
-        }
-
-        function setWordbookFilter(filter) {
-            state.wordbook.filter = filter;
-            renderWordbook();
-            lucide.createIcons();
+            document.getElementById('main-content').innerHTML = `<div class="p-6 text-center"><p class="text-sm font-bold text-slate-700 mb-2">퀴즈 탭</p><p class="text-xs text-slate-500">단어관리 탭에서 CSV 단어를 추가한 뒤 학습하세요.</p></div>`;
         }
 
         function renderWordbook() {
-            const filters = [
-                { id: 'all', label: '전체' },
-                { id: 'l12', label: '1~2급 기초' },
-                { id: 'l3', label: '3급 신규' },
-                { id: 'custom', label: '추가단어' },
-                { id: 'mastered', label: '암기완료' },
-                { id: 'wrong', label: '오답노트' },
-                { id: 'bookmarked', label: '북마크' }
-            ];
-
-            const main = document.getElementById('main-content');
-            main.innerHTML = `
-                <div class="p-4 space-y-3">
-                    <div class="relative">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" value="${state.wordbook.search}" oninput="updateWordbookSearch(this.value)"
-                            placeholder="한자, 성조 없는 병음(예: anpai), 뜻 검색..."
-                            class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm focus:outline-none focus:border-indigo-500 shadow-2xs">
-                    </div>
-
-                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                        ${filters.map(f => `
-                            <button onclick="setWordbookFilter('${f.id}')"
-                                class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
-                                    state.wordbook.filter === f.id
-                                    ? 'bg-slate-800 text-white'
-                                    : 'bg-white text-slate-600 border border-slate-200'
-                                }">
-                                ${f.label}
-                            </button>
-                        `).join('')}
-                    </div>
-
-                    <div id="wordbook-list-container" class="space-y-2"></div>
-                </div>
-            `;
-
+            document.getElementById('main-content').innerHTML = `<div class="p-4 space-y-2" id="wordbook-list-container"></div>`;
             renderWordbookListOnly();
         }
 
         function renderWordbookListOnly() {
             const container = document.getElementById('wordbook-list-container');
             if (!container) return;
-
-            const query = state.wordbook.search.trim().toLowerCase();
-            const queryNoTone = stripTones(query);
-            const filter = state.wordbook.filter;
-
-            const filtered = state.words.filter(w => {
-                const p = getWordProgress(w.id);
-                if (filter === 'l12' && w.stage !== 'l12') return false;
-                if (filter === 'l3' && w.stage !== 'l3') return false;
-                if (filter === 'custom' && w.stage !== 'custom') return false;
-                if (filter === 'mastered' && p.status !== 'mastered') return false;
-                if (filter === 'wrong' && p.wrongCount <= 0) return false;
-                if (filter === 'bookmarked' && !p.bookmarked) return false;
-
-                if (!query) return true;
-                return (
-                    w.hanzi.includes(query) ||
-                    w.meaning.toLowerCase().includes(query) ||
-                    w.pinyin.toLowerCase().includes(query) ||
-                    stripTones(w.pinyin).includes(queryNoTone)
-                );
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs">일치하는 단어가 없습니다.</div>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map(w => {
-                const p = getWordProgress(w.id);
-                const statusStyle = {
-                    new: 'bg-slate-100 text-slate-500',
-                    learning: 'bg-amber-100 text-amber-700',
-                    mastered: 'bg-emerald-100 text-emerald-700'
-                }[p.status];
-                const statusLabel = { new: '미학습', learning: '학습중', mastered: '암기완료' }[p.status];
-
-                return `
-                    <div onclick="openWordDetail(${w.id})" class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between active:bg-slate-50 transition cursor-pointer">
-                        <div class="flex-1 min-w-0 pr-2">
-                            <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                                <span class="font-zh text-xl font-black text-slate-900">${w.hanzi}</span>
-                                <span class="text-xs font-bold text-indigo-600">${w.pinyin}</span>
-                                ${getStageBadgeHtml(w.stage)}
-                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${statusStyle}">${statusLabel}</span>
-                            </div>
-                            <div class="text-xs font-semibold text-slate-700 truncate">${w.meaning}</div>
-                        </div>
-
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button onclick="event.stopPropagation(); speakChinese('${w.hanzi}', this)"
-                                class="p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition relative">
-                                <i data-lucide="volume-2" class="w-4 h-4"></i>
-                            </button>
-                            <button onclick="toggleBookmark(${w.id}, event)"
-                                class="p-2.5 rounded-xl hover:bg-slate-50 transition ${p.bookmarked ? 'text-amber-500' : 'text-slate-300'}">
-                                <i data-lucide="star" class="w-4 h-4 ${p.bookmarked ? 'fill-amber-400' : ''}"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        function openWordDetail(wordId) {
-            const w = state.words.find(item => item.id === wordId);
-            if (!w) return;
-            const p = getWordProgress(w.id);
-
-            const modal = document.getElementById('word-detail-modal');
-            const content = document.getElementById('word-detail-content');
-
-            content.innerHTML = `
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-1.5">
-                        ${getStageBadgeHtml(w.stage)}
-                        <span class="px-2.5 py-0.5 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold">${w.pos}</span>
-                    </div>
-                    <button onclick="closeWordDetail()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-400">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-
-                <div class="flex items-center justify-between mb-2">
+            container.innerHTML = state.words.map(w => `
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between">
                     <div>
-                        <div class="font-zh text-4xl font-black text-slate-900">${w.hanzi}</div>
-                        <div class="text-base font-bold text-indigo-600 mt-0.5">${w.pinyin}</div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-zh text-lg font-black text-slate-900">${w.hanzi}</span>
+                            <span class="text-xs font-bold text-indigo-600">${w.pinyin}</span>
+                            ${getStageBadgeHtml(w.stage)}
+                        </div>
+                        <div class="text-xs text-slate-700 mt-0.5">${w.meaning}</div>
                     </div>
-                    <button onclick="speakChinese('${w.hanzi}', this)" class="p-3.5 rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-200 relative">
-                        <i data-lucide="volume-2" class="w-6 h-6"></i>
-                    </button>
                 </div>
-
-                <div class="text-lg font-extrabold text-slate-900 mb-4 pb-3 border-b border-slate-100">
-                    ${w.meaning}
-                </div>
-
-                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 mb-4">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[11px] font-bold text-slate-400">실전 예문</span>
-                        <button onclick="speakChinese('${w.example_zh.replace(/'/g, "\\'")}', this)" class="text-xs font-bold text-indigo-600 flex items-center gap-1 relative">
-                            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> 듣기
-                        </button>
-                    </div>
-                    <p class="font-zh text-base font-bold text-slate-900 mb-1">${w.example_zh}</p>
-                    ${w.example_py ? `<p class="text-xs text-indigo-600 font-medium mb-1">${w.example_py}</p>` : ''}
-                    <p class="text-xs text-slate-600">${w.example_ko}</p>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="setWordStatusManually(${w.id}, 'mastered')" class="py-2.5 rounded-xl text-xs font-bold ${p.status === 'mastered' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700'}">
-                        ✓ 암기완료
-                    </button>
-                    <button onclick="setWordStatusManually(${w.id}, 'learning')" class="py-2.5 rounded-xl text-xs font-bold ${p.status === 'learning' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-700'}">
-                        ↻ 복습 표시
-                    </button>
-                </div>
-            `;
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeWordDetail() {
-            const modal = document.getElementById('word-detail-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function setWordStatusManually(wordId, status) {
-            const p = getWordProgress(wordId);
-            p.status = status;
-            saveToStorage();
-            closeWordDetail();
-            renderWordbookListOnly();
-            showToast(status === 'mastered' ? "암기완료로 표시했습니다." : "복습 단어로 표시했습니다.", "success");
+            `).join('');
         }
 
         // =========================================================================
-        // 9. [탭 5] 단어관리 — CSV 대량 가져오기 / 개별 추가 / JSON 백업·복원 / 초기화
+        // [탭 5] 단어관리 — CSV 파일 업로드 / 샘플 다운로드 / 텍스트 일괄 등록
         // =========================================================================
         function renderManage() {
             const main = document.getElementById('main-content');
             main.innerHTML = `
                 <div class="p-4 space-y-4">
-                    <!-- CSV 대량 등록 (한자,병음,뜻,구분) -->
                     <div class="bg-white rounded-3xl p-5 border border-emerald-200/80 shadow-sm space-y-3">
                         <div class="flex items-center justify-between">
                             <h2 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
                                 <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600"></i>
-                                CSV 대량 단어 가져오기
+                                CSV 파일 업로드 &amp; 대량 등록
                             </h2>
-                            <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold rounded">일괄 등록</span>
+                            <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold rounded">CSV 지원</span>
                         </div>
                         <p class="text-xs text-slate-500 leading-relaxed">
-                            한 줄에 한 단어씩 <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-bold">한자,병음,뜻,구분</code> 형식으로 입력하세요.<br>
-                            구분에는 <code class="bg-slate-100 px-1 rounded">l3</code>(3급 신규) 또는 <code class="bg-slate-100 px-1 rounded">l12</code>(1~2급 기초)를 적을 수 있으며 생략 시 추가단어로 등록됩니다.
+                            <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-bold">한자,병음,뜻,급수,예문</code> 형식의 <strong>.csv 파일</strong>을 업로드하거나 아래 입력창에 붙여넣어 일괄 등록하세요.
                         </p>
 
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                <i data-lucide="file-up" class="w-4 h-4"></i> CSV 파일 업로드
+                                <input id="csv-file-upload" type="file" accept=".csv,text/csv" onchange="handleCsvFileUpload(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="downloadSampleCsvTemplate()"
+                                class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="file-down" class="w-4 h-4"></i> 샘플 CSV 받기
+                            </button>
+                        </div>
+
                         <textarea id="bulk-csv-input" rows="4"
-                            placeholder="发现,fāxiàn,발견하다,l3&#10;认真,rènzhēn,성실하다/진지하다,l12&#10;决定,juédìng,결정하다,l3"
+                            placeholder="发现,fāxiàn,발견하다,3급,我发现了一个好办法。&#10;认真,rènzhēn,성실하다/진지하다,1-2급,他学习非常认真。"
                             class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-zh leading-relaxed focus:outline-none focus:border-emerald-500"></textarea>
 
                         <button onclick="importBulkWords()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-sm transition">
                             CSV 일괄 등록 (중복 한자 제외)
                         </button>
                     </div>
-
-                    <!-- 개별 단어 추가 -->
-                    <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-3">
-                        <h2 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
-                            <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-600"></i>
-                            새 단어 개별 추가
-                        </h2>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <input id="add-hanzi" type="text" placeholder="한자 (예: 决定)" class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-zh">
-                            <input id="add-pinyin" type="text" placeholder="병음 (예: juédìng)" class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <input id="add-meaning" type="text" placeholder="한국어 뜻 (예: 결정하다)" class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                            <select id="add-stage" class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700">
-                                <option value="l3">3급 신규</option>
-                                <option value="l12">1~2급 기초</option>
-                                <option value="custom">추가단어</option>
-                            </select>
-                        </div>
-                        <input id="add-ex-zh" type="text" placeholder="예문 한자 (선택사항)" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-zh">
-                        <input id="add-ex-ko" type="text" placeholder="예문 한국어 해석 (선택사항)" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-
-                        <button onclick="addSingleWord()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm shadow-sm transition">
-                            단어 추가하기
-                        </button>
-                    </div>
-
-                    <!-- JSON 백업 / 복원 / 초기화 -->
-                    <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-3">
-                        <h2 class="font-extrabold text-slate-900 text-sm">데이터 백업 · 복원 및 초기화</h2>
-
-                        <div class="grid grid-cols-2 gap-2">
-                            <button onclick="exportBackupJson()" class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i> JSON 백업 내보내기
-                            </button>
-                            <label class="py-2.5 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
-                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> JSON 복원 가져오기
-                                <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden">
-                            </label>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button onclick="resetProgressOnly()" class="py-2.5 px-2 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1">
-                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 학습 진도 초기화
-                            </button>
-                            <button onclick="resetAllDataToDefault()" class="py-2.5 px-2 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 전체 기본값 초기화
-                            </button>
-                        </div>
-
-                        <button onclick="openInstallModal()" class="w-full py-2.5 px-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 mt-1">
-                            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> 홈 화면 앱 설치 안내 다시 보기
-                        </button>
-                    </div>
                 </div>
             `;
         }
 
-        function addSingleWord() {
-            const hanzi = document.getElementById('add-hanzi').value.trim();
-            const pinyin = document.getElementById('add-pinyin').value.trim();
-            const meaning = document.getElementById('add-meaning').value.trim();
-            const stage = document.getElementById('add-stage').value;
-            const exZh = document.getElementById('add-ex-zh').value.trim() || `${hanzi}。`;
-            const exKo = document.getElementById('add-ex-ko').value.trim() || meaning;
+        function parseCsvRecords(text) {
+            if (!text) return [];
+            const clean = text.replace(/^\uFEFF/, '');
+            const rows = [];
+            let row = [];
+            let field = '';
+            let inQuotes = false;
 
-            if (!hanzi || !meaning) {
-                showToast("한자와 한국어 뜻을 입력해 주세요.", "error");
-                return;
+            for (let i = 0; i < clean.length; i++) {
+                const ch = clean[i];
+                const next = clean[i + 1];
+
+                if (inQuotes) {
+                    if (ch === '"' && next === '"') {
+                        field += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = false;
+                    } else {
+                        field += ch;
+                    }
+                } else {
+                    if (ch === '"') {
+                        inQuotes = true;
+                    } else if (ch === ',') {
+                        row.push(field.trim());
+                        field = '';
+                    } else if (ch === '\r' && next === '\n') {
+                        row.push(field.trim());
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                        i++;
+                    } else if (ch === '\n' || ch === '\r') {
+                        row.push(field.trim());
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                    } else {
+                        field += ch;
+                    }
+                }
             }
-
-            const exists = state.words.some(w => w.hanzi === hanzi);
-            if (exists) {
-                showToast(`'${hanzi}' 단어가 이미 단어장에 있습니다.`, "error");
-                return;
+            if (field.length > 0 || row.length > 0) {
+                row.push(field.trim());
+                rows.push(row);
             }
-
-            const newId = state.words.reduce((max, w) => Math.max(max, w.id), 0) + 1;
-            state.words.unshift({
-                id: newId,
-                stage: stage || 'custom',
-                hanzi,
-                pinyin: pinyin || '-',
-                meaning,
-                pos: '어휘',
-                example_zh: exZh,
-                example_py: '',
-                example_ko: exKo
-            });
-
-            saveToStorage();
-            showToast(`'${hanzi}' 단어를 추가했습니다.`, "success");
-            renderManage();
-            lucide.createIcons();
+            return rows;
         }
 
-        function importBulkWords() {
-            const raw = document.getElementById('bulk-csv-input').value.trim();
-            if (!raw) {
-                showToast("가져올 CSV 내용을 입력해 주세요.", "error");
-                return;
+        function importCsvText(rawText) {
+            const trimmed = (rawText || '').trim();
+            if (!trimmed) {
+                showToast("가져올 CSV 파일이나 내용을 선택해 주세요.", "error");
+                return false;
             }
 
-            const lines = raw.split(/\r?\n/);
+            const rows = parseCsvRecords(trimmed);
             let nextId = state.words.reduce((max, w) => Math.max(max, w.id), 0) + 1;
             let added = 0;
 
-            lines.forEach(line => {
-                const parts = line.split(/,|\t/).map(s => s.trim());
-                if (parts.length >= 3 && parts[0] && parts[2]) {
-                    const hanzi = parts[0];
-                    if (!state.words.some(w => w.hanzi === hanzi)) {
-                        const rawStage = (parts[3] || '').toLowerCase();
-                        const stage = (rawStage === 'l12' || rawStage === 'l3') ? rawStage : 'custom';
-                        state.words.unshift({
-                            id: nextId++,
-                            stage,
-                            hanzi,
-                            pinyin: parts[1] || '-',
-                            meaning: parts[2],
-                            pos: '어휘',
-                            example_zh: `${hanzi}。`,
-                            example_py: '',
-                            example_ko: parts[2]
-                        });
-                        added++;
-                    }
+            rows.forEach((parts, idx) => {
+                if (!parts || parts.length === 0) return;
+                if (parts.length === 1 && parts[0].includes('\t')) {
+                    parts = parts[0].split('\t').map(s => s.trim());
                 }
+                if (parts.length < 3) return;
+
+                const hanzi = (parts[0] || '').trim();
+                const pinyin = (parts[1] || '').trim() || '-';
+                const meaning = (parts[2] || '').trim();
+
+                if (!hanzi || !meaning) return;
+                if (idx === 0 && (hanzi.toLowerCase() === 'hanzi' || hanzi === '한자')) return;
+                if (state.words.some(w => w.hanzi === hanzi)) return;
+
+                const rawStage = (parts[3] || '').toLowerCase().replace(/\s+/g, '');
+                let stage = 'custom';
+                if (rawStage === 'l12' || rawStage.includes('1-2') || rawStage.includes('1~2')) {
+                    stage = 'l12';
+                } else if (rawStage === 'l3' || rawStage === '3급' || rawStage === '3') {
+                    stage = 'l3';
+                }
+
+                const exZh = parts.length >= 5 && parts.slice(4).join(',').trim()
+                    ? parts.slice(4).join(',').trim()
+                    : `${hanzi}。`;
+
+                state.words.unshift({
+                    id: nextId++,
+                    stage,
+                    hanzi,
+                    pinyin,
+                    meaning,
+                    pos: '어휘',
+                    example_zh: exZh,
+                    example_py: '',
+                    example_ko: meaning
+                });
+                added++;
             });
 
             if (added > 0) {
                 saveToStorage();
-                document.getElementById('bulk-csv-input').value = '';
-                showToast(`${added}개 단어를 일괄 등록했습니다.`, "success");
+                showToast(`${added}개 단어(급수·예문 포함)를 등록했습니다.`, "success");
+                return true;
             } else {
                 showToast("새로 추가된 단어가 없습니다. 형식과 중복 여부를 확인해 주세요.", "error");
+                return false;
             }
         }
 
-        function exportBackupJson() {
-            try {
-                const payload = {
-                    version: "hsk3_1000_v1",
-                    exportedAt: new Date().toISOString(),
-                    words: state.words,
-                    progress: state.progress,
-                    stats: state.stats,
-                    settings: state.settings
-                };
-                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `HSK3_0_3급_1000단어_백업_${new Date().toISOString().split('T')[0]}.json`;
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast("JSON 백업 파일을 내보냈습니다.", "success");
-            } catch (err) {
-                showToast("백업 내보내기 중 오류가 발생했습니다.", "error");
-            }
-        }
-
-        function importBackupJson(event) {
+        function handleCsvFileUpload(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (!parsed || !Array.isArray(parsed.words)) {
-                        showToast("올바른 HSK 3.0 백업 JSON 파일이 아닙니다.", "error");
-                        return;
-                    }
-                    state.words = parsed.words;
-                    if (parsed.progress && typeof parsed.progress === 'object') state.progress = parsed.progress;
-                    if (parsed.stats && typeof parsed.stats === 'object') state.stats = { ...state.stats, ...parsed.stats };
-                    if (parsed.settings && typeof parsed.settings === 'object') state.settings = { ...state.settings, ...parsed.settings };
-
-                    saveToStorage();
-                    updateTtsSpeedUI();
-                    showToast(`백업 복원 완료 (${state.words.length}단어)`, "success");
-                    switchTab('dashboard');
-                } catch (err) {
-                    showToast("JSON 파일을 파싱하는 중 오류가 발생했습니다.", "error");
-                }
+                const content = e.target && e.target.result ? String(e.target.result) : '';
+                const textarea = document.getElementById('bulk-csv-input');
+                if (textarea) textarea.value = content;
+                importCsvText(content);
             };
-            reader.readAsText(file);
+            reader.onerror = function() {
+                showToast("CSV 파일을 읽는 중 오류가 발생했습니다.", "error");
+            };
+            reader.readAsText(file, 'utf-8');
             event.target.value = '';
         }
 
-        function resetProgressOnly() {
-            state.progress = {};
-            state.stats.todayCount = 0;
-            saveToStorage();
-            showToast("학습 진도가 초기화되었습니다.");
-            switchTab('dashboard');
+        function downloadSampleCsvTemplate() {
+            const sample = [
+                "한자,병음,뜻,급수,예문",
+                "发现,fāxiàn,발견하다,3급,我发现了一个好办法。",
+                "认真,rènzhēn,성실하다/진지하다,1-2급,他学习非常认真。"
+            ].join("\n");
+            const blob = new Blob(["\uFEFF" + sample], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "hsk3_sample_words.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("샘플 CSV 파일을 내려받았습니다.", "success");
         }
 
-        function resetAllDataToDefault() {
-            localStorage.removeItem(STORAGE_KEYS.WORDS);
-            localStorage.removeItem(STORAGE_KEYS.PROGRESS);
-            localStorage.removeItem(STORAGE_KEYS.STATS);
-            localStorage.removeItem(STORAGE_KEYS.SETTINGS);
-            state.quiz.active = false;
-            loadFromStorage();
-            showToast("모든 데이터가 기본 1,000단어 스타터 상태로 초기화되었습니다.");
-            switchTab('dashboard');
+        function importBulkWords() {
+            const textarea = document.getElementById('bulk-csv-input');
+            const raw = textarea ? textarea.value : '';
+            const ok = importCsvText(raw);
+            if (ok && textarea) {
+                textarea.value = '';
+            }
         }
 
         if ('speechSynthesis' in window) {
